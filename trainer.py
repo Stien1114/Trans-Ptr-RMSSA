@@ -504,10 +504,18 @@ if __name__ == '__main__':
     parser.add_argument('--test', action='store_true', default=False, help='Test mode only')
     parser.add_argument('--task', default='rmssa', help='Task name')
     parser.add_argument('--benchmark', action='store_true', default=False, help='Run performance benchmark')
-    parser.add_argument('--use-enhanced-features', action='store_true', default=True,
+    parser.add_argument('--use-enhanced-features', dest='use_enhanced_features',
+                       action='store_true', default=True,
                        help='Use 11-dimensional enhanced features (enabled by default)')
-    parser.add_argument('--use-history', action='store_true', default=True,
+    parser.add_argument('--no-use-enhanced-features', dest='use_enhanced_features',
+                       action='store_false',
+                       help='Disable 11-dimensional enhanced features (use 3-dim basic features)')
+    parser.add_argument('--use-history', dest='use_history',
+                       action='store_true', default=True,
                        help='Use history-aware decoder (enabled by default)')
+    parser.add_argument('--no-use-history', dest='use_history',
+                       action='store_false',
+                       help='Disable history-aware decoder')
     parser.add_argument('--max_seq_len', default=100, type=int,
                        help='History memory window size')
 

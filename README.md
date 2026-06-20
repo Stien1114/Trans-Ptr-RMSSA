@@ -111,7 +111,20 @@ Trans-Ptr-RMSSA/
 
 ## Usage
 
-n trainer.py --topology NSF --no-use-enhanced-features
+### Training
+
+```bash
+# Train with default settings (enhanced 11-dim features, NSF topology)
+python trainer.py --topology NSF
+
+# Train with basic 3-dim features only
+python trainer.py --topology NSF --no-use-enhanced-features
+
+# Train without history-aware decoder
+python trainer.py --topology NSF --no-use-history
+
+# Train on a different topology
+python trainer.py --topology EURO16
 ```
 
 ### Testing
@@ -119,8 +132,6 @@ n trainer.py --topology NSF --no-use-enhanced-features
 ```bash
 # Test from checkpoint
 python trainer.py --topology NSF --test --checkpoint path/to/checkpoint
-```
-
 ```
 
 ## Acknowledgments
